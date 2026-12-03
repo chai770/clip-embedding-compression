@@ -73,7 +73,7 @@ end
 
 function save_plots(output, exact, randomized, gaussian, full_precision,
                     exact_seconds, random_seconds, gaussian_seconds)
-    fig = Figure(size=(1400, 450))
+    fig = Figure(size=(1400, 560))
     rank_ticks = (RANKS, string.(RANKS))
     for (col, metric, title, ylabel, reference) in (
         (1, :overlap, "Neighbor agreement", "Mean top-10 overlap (%)", 1.0),
@@ -90,7 +90,7 @@ function save_plots(output, exact, randomized, gaussian, full_precision,
                       color=:seagreen, marker=:utriangle, label="Gaussian projection")
         hlines!(ax, [100 * reference]; color=:gray, linestyle=:dash,
                 label="Full CLIP")
-        axislegend(ax; position=:rb)
+        Legend(fig[2, col], ax; framevisible=false)
     end
 
     timing = Axis(fig[1, 3]; title="Projection setup time",
@@ -101,7 +101,7 @@ function save_plots(output, exact, randomized, gaussian, full_precision,
                   color=:darkorange, marker=:diamond, label="Randomized SVD per rank")
     scatterlines!(timing, RANKS, gaussian_seconds;
                   color=:seagreen, marker=:utriangle, label="Gaussian matrix generation")
-    axislegend(timing; position=:lb)
+    Legend(fig[2, 3], timing; framevisible=false)
     save(joinpath(output, "compression_comparison.png"), fig)
 end
 
